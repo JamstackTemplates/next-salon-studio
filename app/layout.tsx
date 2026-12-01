@@ -8,13 +8,13 @@ import { ThemeProvider } from 'jamstacks';
 import { ThemeScript } from 'jamstacks/server';
 import { SiteHeader } from '../components/site-header';
 import { SiteFooter } from '../components/site-footer';
-import { business } from '../content/business';
-import { absoluteUrl } from '../lib/paths';
+import { business, introduction } from '../content/business';
+import { absoluteAssetUrl } from '../lib/paths';
 import { site } from '../lib/site';
 import './tailwind.input.css';
 
-const ogImage = absoluteUrl('/og.png');
-const description = site.description || business.introduction;
+const ogImage = absoluteAssetUrl('/og.png');
+const description = business.description || introduction;
 
 export const metadata: Metadata = {
   title: { default: business.name, template: `%s — ${business.name}` },
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     title: business.name,
     description,
     ...(ogImage
-      ? { images: [{ url: ogImage, width: 1200, height: 630, alt: `${business.name} — Seven Dials, London` }] }
+      ? { images: [{ url: ogImage, width: 1200, height: 630, alt: 'Editorial hair studio cover with a glass bob portrait' }] }
       : {}),
   },
   twitter: {
@@ -55,7 +55,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
           <SiteFooter />
           <div className="print-only-footer">
-            <strong>{business.name}</strong> · {business.address.formatted} · {business.phone} · {business.email}
+            <strong>{business.name}</strong> · {[business.address?.formatted, business.phone, business.email].filter(Boolean).join(' · ')}
           </div>
         </ThemeProvider>
       </body>

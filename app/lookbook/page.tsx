@@ -12,7 +12,7 @@ import { absoluteUrl } from '../../lib/paths';
 export const metadata: Metadata = {
   title: 'Lookbook AW26',
   description:
-    'Eight seasonal cuts, lived-in colour placements and occasion finishes from Atelier Blush Hair Studio, with stylist credits and indicative totals.',
+    'Eight seasonal cuts, lived-in colour placements and occasion finishes, with stylist credits and indicative totals.',
   alternates: { canonical: absoluteUrl('/lookbook/') },
 };
 

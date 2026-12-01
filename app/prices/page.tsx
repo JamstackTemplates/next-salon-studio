@@ -9,7 +9,7 @@ import { absoluteUrl } from '../../lib/paths';
 export const metadata: Metadata = {
   title: 'Prices',
   description:
-    'Full cut, colour and styling price list at Atelier Blush Hair Studio in Seven Dials, London, priced transparently across all four stylist levels.',
+    'Full cut, colour and styling price list, priced transparently across all four stylist levels.',
   alternates: { canonical: absoluteUrl('/prices/') },
 };
 
@@ -67,7 +67,7 @@ export default function PricesPage() {
           appointment so we can offer the chair to another guest.
         </SmallPrint.Note>
         <SmallPrint.Note number="04">
-          All listed figures are in whole British pounds (GBP) and include VAT.
+          All listed figures are in whole British pounds (GBP).
         </SmallPrint.Note>
       </SmallPrint>
 

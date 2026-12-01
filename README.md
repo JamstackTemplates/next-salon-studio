@@ -39,7 +39,7 @@ npm start
 
 | File | Owns |
 | --- | --- |
-| `content/business.ts` | Studio name, masthead, issue line, email, phone, address, directions, accessibility note, weekly `hours` (`Europe/London`) and Contact guidance |
+| `content/business.ts` | Homepage headline and introduction, email, phone, address, opening schedule, directions, accessibility, issue details and Contact guidance |
 | `content/levels.ts` | The four stylist levels (`graduate`, `stylist`, `senior`, `art-director`) and descriptions |
 | `content/services.ts` | All 17 Cut, Colour and Styling services, prices per level, durations, `from` flags, `patchTest` flags and `available` toggles |
 | `content/stylists.ts` | The six stylists, their current `levelId`, specialisms, quotes, cameo portrait keys and `bookable` status |
@@ -63,7 +63,13 @@ npm start
 - **Replace a look's photograph:** each look needs two matching portrait images (670×754, about 8:9) in `public/looks/`, named after the look's `id`: `<id>-light.webp` on the blush backdrop and `<id>-dark.webp` on the plum backdrop. The site shows the one for the active theme, and `npm test` fails if a look is missing either file or a file has no matching look.
 - **Edit page copy:** edit headings, stand-first paragraphs, small print and CTAs directly inside the route's `app/**/page.tsx` file.
 - **Replace the homepage portrait:** update `public/salon-light.webp` and `public/salon-dark.webp` with matching square images. The site uses the portrait for the active theme.
-- **Rename the salon:** update `business.name` / `business.masthead` in `content/business.ts` and `name` in `site.config.json`. Never add business data to `site.config.json` (the Jamstacks provisioner replaces that file wholesale).
+- **Update salon details:** use the Jamstacks setup form or edit the literals in `content/business.ts`
+  and the public name, search description and time zone in `site.config.json`. Opening hours use local
+  times in the form `Tu 10:00–19:00; We-Th 10:00–20:00`. Omit closed days.
+- **Change the address manually:** enter the street, floor or suite, neighbourhood, city, region,
+  postcode and two-letter country code in that order on separate lines. Keep empty lines for any
+  omitted floor, neighbourhood, region or postcode. Set `showSevenDialsMap` to `false` and update the
+  introduction, directions and access note for the new location.
 
 ## Typography, themes & licences
 
@@ -82,7 +88,7 @@ the print stylesheet keeps the masthead and price tables in crisp black on white
 ```json
 {
   "name": "Atelier Blush Hair Studio",
-  "description": "Atelier Blush is an editorial hair studio in Seven Dials, London: precision cuts, lived-in colour and occasion styling, priced clearly by stylist level.",
+  "description": "An editorial hair studio for precision cuts, lived-in colour and occasion styling, with a lookbook and prices listed by stylist level.",
   "domain": "next-salon-studio.jamstacks.net",
   "timeZone": "Europe/London",
   "jamstacks": { "siteId": "", "cdnUrl": "https://cdn.jamstacks.net" }

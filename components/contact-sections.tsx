@@ -31,7 +31,7 @@ export function ContactLettersPage({
   siteId: string;
   embedUrl: string;
 }) {
-  const telHref = `tel:${business.phone.replace(/[^\d+]/g, '')}`;
+  const { address, hours, phoneHref } = business;
 
   return (
     <div className="wrap py-10 sm:py-14">
@@ -60,7 +60,7 @@ export function ContactLettersPage({
           >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="font-display text-2xl font-medium italic text-ink">{lettersHeading}</h2>
-              <span className="folio">Desk · WC2H</span>
+              {address && <span className="folio">Desk · {address.localityLabel}</span>}
             </div>
 
             <div className="mt-4 space-y-3 text-sm">
@@ -75,24 +75,24 @@ export function ContactLettersPage({
                 <CopyEmail email={business.email} />
               </div>
 
-              <p>
+              {phoneHref && <p>
                 <a
-                  href={telHref}
+                  href={phoneHref}
                   className="editorial-link inline-flex items-center gap-2 font-medium text-ink"
                 >
                   <PhoneIcon className="h-4 w-4 text-blush-ink" />
                   <span>{business.phone}</span>
                 </a>
-              </p>
+              </p>}
 
-              <p className="flex items-start gap-2 text-muted">
+              {address && <p className="flex items-start gap-2 text-muted">
                 <PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-blush-ink" />
-                <span>{business.address.formatted}</span>
-              </p>
+                <span>{address.formatted}</span>
+              </p>}
 
-              <p className="pt-1 text-xs text-muted">
-                <OpenBadge hours={business.hours} />
-              </p>
+              {hours.length > 0 && <p className="pt-1 text-xs text-muted">
+                <OpenBadge hours={hours} />
+              </p>}
             </div>
           </aside>
         </div>

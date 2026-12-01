@@ -13,7 +13,7 @@ const NAV_ITEMS = [
 ] as const;
 
 export function SiteHeader() {
-  const telHref = `tel:${business.phone.replace(/[^\d+]/g, '')}`;
+  const { address, hours, phoneHref } = business;
 
   return (
     <header className="relative z-40 border-b border-rule bg-paper/95 backdrop-blur-xs">
@@ -24,19 +24,21 @@ export function SiteHeader() {
             <span className="folio">
               Issue {business.issue.number} · {business.issue.season}
             </span>
-            <span className="h-3 w-px bg-rule" aria-hidden="true" />
-            <OpenBadge hours={business.hours} className="normal-case tracking-[0.04em] text-ink" />
+            {hours.length > 0 && <>
+              <span className="h-3 w-px bg-rule" aria-hidden="true" />
+              <OpenBadge hours={hours} className="normal-case tracking-[0.04em] text-ink" />
+            </>}
           </div>
           <div className="flex items-center gap-4">
-            <span className="hidden md:inline">{business.address.area}, {business.address.locality}</span>
-            <span className="hidden h-3 w-px bg-rule md:inline-block" aria-hidden="true" />
-            <a
-              href={telHref}
+            {address && <span className="hidden md:inline">{address.place}</span>}
+            {address && phoneHref && <span className="hidden h-3 w-px bg-rule md:inline-block" aria-hidden="true" />}
+            {phoneHref && <a
+              href={phoneHref}
               className="editorial-link inline-flex items-center gap-1.5 font-medium text-ink"
             >
               <PhoneIcon className="h-3.5 w-3.5 text-blush-ink" />
               <span>{business.phone}</span>
-            </a>
+            </a>}
           </div>
         </div>
       </div>
@@ -45,14 +47,14 @@ export function SiteHeader() {
       <div className="wrap flex min-h-20 items-center justify-between gap-4 py-3">
         <SiteLink
           href="/"
-          className="shrink-0 no-underline focus-visible:outline-offset-4"
+          className="min-w-0 no-underline focus-visible:outline-offset-4"
           aria-label={`${business.name} — Home`}
         >
           <Wordmark variant="compact" />
         </SiteLink>
 
         {/* Desktop navigation */}
-        <div className="no-print hidden items-center gap-5 lg:flex">
+        <div className="no-print hidden shrink-0 items-center gap-5 lg:flex">
           <nav aria-label="Main" className="flex items-center">
             {NAV_ITEMS.map((item, idx) => (
               <span
@@ -81,7 +83,7 @@ export function SiteHeader() {
         </div>
 
         {/* Mobile controls: theme toggle + progressive no-JS <details> disclosure menu */}
-        <div className="no-print flex items-center gap-2.5 lg:hidden">
+        <div className="no-print flex shrink-0 items-center gap-2.5 lg:hidden">
           <DarkModeToggle />
           <details className="mobile-nav-details relative">
             <summary
@@ -116,12 +118,12 @@ export function SiteHeader() {
                 <SiteLink href="/contact/" className="button w-full">
                   Request an appointment
                 </SiteLink>
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-muted">
-                  <OpenBadge hours={business.hours} />
-                  <a href={telHref} className="font-medium text-ink underline">
+                {(hours.length > 0 || phoneHref) && <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-muted">
+                  {hours.length > 0 && <OpenBadge hours={hours} />}
+                  {phoneHref && <a href={phoneHref} className="font-medium text-ink underline">
                     {business.phone}
-                  </a>
-                </div>
+                  </a>}
+                </div>}
               </div>
             </div>
           </details>

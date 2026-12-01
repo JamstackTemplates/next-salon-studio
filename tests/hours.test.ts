@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
-import { currentDayInZone, DAYS, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { currentDayInZone, DAYS, openingLabel, parseOpeningHours, validateHours, type OpeningHours } from '../lib/hours.ts';
 
 const genericHours: OpeningHours[] = DAYS.map(day =>
   day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' },
 );
 const atGeneric = (date: string, zone = 'America/New_York') =>
   openingLabel(genericHours, zone, new Date(date));
-const atStudio = (date: string) => openingLabel(business.hours, business.timeZone, new Date(date));
+const studioFixture = parseOpeningHours('Tu 10:00–19:00; We-Th 10:00–20:00; Fr 09:00–18:00; Sa 09:00–17:00; Su 11:00–16:00');
+const atStudio = (date: string) => openingLabel(studioFixture, 'Europe/London', new Date(date));
 
 test('opening inclusive, closing exclusive; business zone wins over visitor zone', () => {
   assert.equal(atGeneric('2026-11-17T13:59:00Z'), 'Closed · opens today at 09:00');
@@ -57,7 +57,7 @@ test('missing/invalid zones stay neutral and DST changes preserve local service 
 
 test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
   assert.doesNotThrow(() => validateHours(genericHours));
-  assert.doesNotThrow(() => validateHours(business.hours));
+  assert.doesNotThrow(() => validateHours(studioFixture));
   for (const opens of ['24:00', '9:00', '18:00']) {
     assert.throws(
       () => validateHours(genericHours.map(x => (x.day === 'Tuesday' ? { ...x, opens } : x))),
@@ -69,4 +69,15 @@ test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
     () => validateHours(genericHours.map(x => (x.day === 'Tuesday' ? { ...x, closes: undefined } : x))),
     /Tuesday/,
   );
+});
+
+test('opening schedule supports a blank answer and individual days', () => {
+  assert.deepEqual(parseOpeningHours(''), []);
+  assert.equal(openingLabel([], 'Europe/London'), 'See opening hours');
+  const hours = parseOpeningHours('Mo 08:30–15:00; Su 12:00–16:00');
+  assert.deepEqual(hours.filter(entry => entry.opens), [
+    { day: 'Monday', opens: '08:30', closes: '15:00' },
+    { day: 'Sunday', opens: '12:00', closes: '16:00' },
+  ]);
+  assert.throws(() => parseOpeningHours('Mo-Tu 08:30–15:00; Tu 12:00–16:00'), /repeat Tuesday/);
 });

@@ -8,7 +8,7 @@ import {
   LookbookPreview,
   VisitStrip,
 } from '../components/home-sections';
-import { business } from '../content/business';
+import { business, headline, introduction } from '../content/business';
 import { stylistById } from '../content/stylists';
 import { absoluteUrl } from '../lib/paths';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
@@ -25,8 +25,6 @@ export default function HomePage() {
     <>
       {/* 1. Magazine Cover Hero */}
       <CoverHero
-        mastheadTop="Atelier"
-        mastheadBottom="Blush"
         coverLines={
           <>
             <CoverHero.CoverLine label="Feature · Cut" href="/lookbook/">
@@ -40,8 +38,8 @@ export default function HomePage() {
             </CoverHero.CoverLine>
           </>
         }
-        headline={business.tagline}
-        subline="Precision cutting, lived-in colour and occasion hair in Seven Dials, priced by the stylist you choose."
+        headline={headline}
+        subline={introduction}
         primaryCta="Request an appointment"
         secondaryCta="See the price list"
       />
@@ -91,7 +89,9 @@ export default function HomePage() {
       <VisitStrip
         department="Visit The Studio"
         folio="p.38"
-        heading="First floor, thirty seconds from the sundial."
+        heading={business.showSevenDialsMap
+          ? 'First floor, thirty seconds from the sundial.'
+          : business.address ? `Visit us in ${business.address.localityLabel}.` : 'Get in touch.'}
         ctaLabel="Request an appointment"
       />
 

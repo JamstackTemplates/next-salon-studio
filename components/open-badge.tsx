@@ -5,7 +5,7 @@ import { openingLabel, type OpeningHours } from '../lib/hours';
 import { site } from '../lib/site';
 
 /**
- * Browser-computed studio opening status in the configured IANA zone (Europe/London),
+ * Browser-computed studio opening status in the configured IANA zone,
  * refreshed every minute. Static and no-JS output remains neutral ("Opening hours").
  */
 export function OpenBadge({
@@ -19,6 +19,7 @@ export function OpenBadge({
   const [isOpen, setIsOpen] = useState<boolean | null>(null);
 
   useEffect(() => {
+    if (!site.timeZone || !hours.length) return;
     const update = () => {
       const next = openingLabel(hours, site.timeZone);
       setLabel(next);

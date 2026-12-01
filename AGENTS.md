@@ -17,8 +17,10 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 
 ## Structure and content
 
-`content/business.ts` holds Atelier Blush Hair Studio's shared business details, address, opening
-hours (`Europe/London`) and Contact guidance. Structured collections live in:
+The setup form binds name, search description and time zone in `site.config.json`. The remaining
+form literals live in `content/business.ts` for the homepage headline and introduction, public email
+and phone, studio address, opening schedule, directions and accessibility. The masthead comes from
+the configured name. Structured collections live in:
 - `content/levels.ts` (four stylist tiers)
 - `content/services.ts` (17 Cut, Colour and Styling services with per-level prices, `from`, `patchTest`, `available`)
 - `content/stylists.ts` (six stylists with `levelId`, specialisms, quotes, portrait variants, `bookable`)
@@ -30,7 +32,7 @@ Write page-specific copy directly in the route's `app/**/page.tsx` (`app/page.ts
 `app/prices/page.tsx`, `app/lookbook/page.tsx`, `app/studio/page.tsx`, `app/contact/page.tsx`,
 `app/not-found.tsx`) as JSX children of named React components. Backing components in `components/`
 and inline SVG illustrations in `components/art/` own the semantic markup, Tailwind styles,
-accessibility and behavior. Rename in `content/business.ts` and `site.config.json`. Keep the
+accessibility and behavior. Rename in `site.config.json`. Keep the
 provisioner's config shape: name, description, domain, optional timeZone, jamstacks.siteId/cdnUrl
 and optional provisioningId. Business data never goes there. Reuse the design's illustrations and
 palette rather than adding unrelated assets.

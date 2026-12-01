@@ -199,9 +199,9 @@ export function IssueBarcode({ className = '' }: { className?: string }) {
           );
         })}
       </svg>
-      <span className="mt-0.5 text-[0.6rem] tracking-[0.2em] text-muted uppercase">
-        WC2H · SEVEN DIALS
-      </span>
+      {business.address && <span className="mt-0.5 text-[0.6rem] tracking-[0.2em] text-muted uppercase">
+        {business.address.localityLabel}
+      </span>}
     </div>
   );
 }

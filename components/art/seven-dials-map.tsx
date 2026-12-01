@@ -2,7 +2,7 @@ import { useId } from 'react';
 
 /**
  * Editorial drawn street-map vignette of London's Seven Dials junction:
- * the central sundial pillar with seven radiating streets and Atelier Blush
+ * the central sundial pillar with seven radiating streets and the studio
  * pinned with a blush swatch tab on Earlham Street. Decorative only.
  */
 export function SevenDialsVignette({ className = 'w-full h-auto' }: { className?: string }) {
@@ -149,7 +149,7 @@ export function SevenDialsVignette({ className = 'w-full h-auto' }: { className?
             fontWeight="600"
             fontSize="13"
           >
-            Atelier Blush
+            Hair Studio
           </text>
           <text
             x="17"

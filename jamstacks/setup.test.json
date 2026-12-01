@@ -1,0 +1,32 @@
+{
+  "domain": "elan-moss-hair.example",
+  "values": {
+    "name": "Élan & Moss Hair Studio",
+    "description": "A Montréal salon for textured cuts, soft highlights and event styling. Browse recent looks and compare prices before arranging your visit.",
+    "timeZone": "America/Toronto",
+    "headline": "Find your shape. Make it yours.",
+    "introduction": "From a fresh fringe to soft highlights, we make room for a good conversation before the first snip.",
+    "email": "hello@elan-moss-hair.example",
+    "phone": "+1 514 555 0134",
+    "address": {
+      "streetAddress": "28 Willow Lane",
+      "unit": "Suite 210",
+      "neighbourhood": "Le Plateau",
+      "addressLocality": "Montréal",
+      "addressRegion": "Québec",
+      "postalCode": "H2T 2A6",
+      "addressCountry": "CA"
+    },
+    "hours": {
+      "monday": "09:30–16:30",
+      "tuesday": "09:30–16:30",
+      "wednesday": "11:00–17:00",
+      "thursday": "11:00–19:30",
+      "friday": "10:00–16:00",
+      "saturday": "10:00–15:00",
+      "sunday": ""
+    },
+    "directions": "Use the courtyard entrance on Willow Lane, then take the lift to level two. Allow about six minutes on foot from Laurier station.",
+    "accessibility": "The courtyard entrance is level, and a lift serves the studio. Let us know in your enquiry if you’d like someone to meet you at the entrance."
+  }
+}

@@ -10,7 +10,7 @@ import { TimeZoneNote } from './time-zone-note';
  * the full masthead, three ruled columns (Visit, Hours, Write to us) and folio p.48.
  */
 export function SiteFooter() {
-  const telHref = `tel:${business.phone.replace(/[^\d+]/g, '')}`;
+  const { address, directions, galleryLabel, hours, phoneHref } = business;
 
   return (
     <footer className="halftone-band mt-20 border-t-2 border-ink pt-14 pb-10">
@@ -28,35 +28,35 @@ export function SiteFooter() {
         </div>
 
         {/* Three editorial columns with hairline rules */}
-        <div className="grid gap-10 border-b border-ink/25 py-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-ink/20">
+        <div className="grid gap-10 border-b border-ink/25 py-10 md:auto-cols-fr md:grid-flow-col md:gap-0 md:divide-x md:divide-ink/20">
           {/* Column 1: Visit */}
-          <div className="space-y-3 md:pr-8">
+          {address && <div className="space-y-3 md:pr-8">
             <h2 className="dept-label flex items-center gap-2 text-blush-ink">
               <PinIcon className="h-4 w-4" />
               <span>Visit</span>
             </h2>
             <p className="font-display text-lg leading-snug text-ink">
-              {business.address.floor}, {business.address.street}
+              {address.streetLine}
               <br />
-              {business.address.area}, {business.address.locality} {business.address.postalCode}
+              {address.townLine}
             </p>
-            <p className="text-sm text-muted">{business.directions}</p>
+            {directions && <p className="text-sm text-muted">{directions}</p>}
             <p className="pt-1 text-xs font-semibold tracking-[0.15em] uppercase">
               <SiteLink href="/studio/#visit" className="editorial-link text-blush-ink">
-                Studio map &amp; access notes →
+                Studio map →
               </SiteLink>
             </p>
-          </div>
+          </div>}
 
           {/* Column 2: Hours */}
-          <div className="space-y-3 md:px-8">
+          {hours.length > 0 && <div className={`space-y-3 md:pr-8 ${address ? 'md:pl-8' : ''}`}>
             <h2 className="dept-label text-blush-ink">Hours</h2>
-            <HoursTable hours={business.hours} compact />
+            <HoursTable hours={hours} compact />
             <TimeZoneNote className="text-muted" />
-          </div>
+          </div>}
 
           {/* Column 3: Write to us */}
-          <div className="space-y-3 md:pl-8">
+          <div className={`space-y-3 ${address || hours.length ? 'md:pl-8' : ''}`}>
             <h2 className="dept-label text-blush-ink">Write to us</h2>
             <p className="text-sm text-muted">
               For appointment enquiries, colour consultations and occasion hair requests:
@@ -71,15 +71,15 @@ export function SiteFooter() {
                   <span>{business.email}</span>
                 </a>
               </li>
-              <li>
+              {phoneHref && <li>
                 <a
-                  href={telHref}
+                  href={phoneHref}
                   className="editorial-link inline-flex items-center gap-2 font-medium text-ink"
                 >
                   <PhoneIcon className="h-4 w-4 shrink-0 text-blush-ink" />
                   <span>{business.phone}</span>
                 </a>
-              </li>
+              </li>}
             </ul>
             <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2 pt-3 text-xs font-semibold tracking-[0.14em] uppercase">
               <SiteLink href="/prices/" className="editorial-link text-ink">
@@ -102,7 +102,7 @@ export function SiteFooter() {
         <div className="mt-7 flex flex-wrap items-center justify-between gap-4 text-xs text-muted">
           <p>
             <span className="folio mr-3">p.48</span>
-            {business.name} · Sample gallery studio · All prices in GBP incl. VAT.
+            {business.name}{galleryLabel && ` · ${galleryLabel}`} · All prices in GBP.
           </p>
           <span title="Made with love by jamstacks.net">
             with{' '}

@@ -6,7 +6,7 @@ import { site } from '../lib/site';
 
 /**
  * Weekly opening hours table. Highlights today's row only in the browser using
- * the business IANA time zone (Europe/London); static and no-JS markup stays neutral.
+ * the business IANA time zone; static and no-JS markup stays neutral.
  */
 export function HoursTable({
   hours,

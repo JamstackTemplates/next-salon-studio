@@ -1,5 +1,5 @@
 import { validateHours } from '../lib/hours.ts';
-import { business, type Business } from './business.ts';
+import { business, headline, introduction, type Business } from './business.ts';
 import { LEVEL_IDS, levels, type StylistLevel } from './levels.ts';
 import { lookbook, lookFromTotal, type Look } from './lookbook.ts';
 import { SERVICE_CATEGORIES, services, type Service } from './services.ts';
@@ -20,32 +20,24 @@ function assertUniqueSlug(collection: string, id: string, seen: Set<string>): vo
 }
 
 export function validateBusiness(data: Business = business): void {
-  for (const key of [
-    'name',
-    'masthead',
-    'mastheadSub',
-    'tagline',
-    'introduction',
-    'email',
-    'phone',
-    'priceRange',
-    'directions',
-    'accessibility',
-    'timeZone',
-  ] as const) {
-    if (!data[key]?.trim()) {
-      throw new Error(`business.${key}: required`);
-    }
+  for (const [key, value] of Object.entries({
+    name: data.name, masthead: data.masthead, headline, introduction, email: data.email, priceRange: data.priceRange,
+  })) {
+    if (!value.trim()) throw new Error(`business.${key}: required`);
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
     throw new Error(`business.email: valid public email required (got "${data.email}")`);
   }
-  for (const field of ['floor', 'street', 'area', 'locality', 'postalCode', 'country', 'formatted', 'mapQuery'] as const) {
-    if (!data.address[field]?.trim()) {
-      throw new Error(`business.address.${field}: required`);
-    }
+  if (data.phone && (!/^\+?[0-9(). -]{5,32}$/.test(data.phone) || data.phone.replace(/\D/g, '').length < 5)) {
+    throw new Error('business.phone: use a dialable number');
   }
-  validateHours(data.hours);
+  if (data.address) {
+    for (const field of ['streetLine', 'locality', 'country', 'formatted', 'mapQuery'] as const) {
+      if (!data.address[field].trim()) throw new Error(`business.address.${field}: required`);
+    }
+    if (!/^[A-Z]{2}$/.test(data.address.country)) throw new Error('business.address.country: expected two-letter country code');
+  }
+  if (data.hours.length) validateHours(data.hours);
   if (!data.enquiries.title.trim()) throw new Error('business.enquiries.title: required');
   if (!data.enquiries.introduction.trim()) throw new Error('business.enquiries.introduction: required');
   if (!data.enquiries.usefulToInclude.length) {

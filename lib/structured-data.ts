@@ -1,10 +1,11 @@
 import { business } from '../content/business.ts';
-import { absoluteUrl } from './paths.ts';
+import { absoluteAssetUrl, absoluteUrl } from './paths.ts';
 
 /** HairSalon schema.org structured data derived directly from content/business.ts. */
 export function businessStructuredData() {
+  const { address } = business;
   const url = absoluteUrl('/');
-  const image = absoluteUrl('/og.png');
+  const image = absoluteAssetUrl('/og.png');
   const openingHoursSpecification = business.hours
     .filter(entry => entry.opens && entry.closes)
     .map(entry => ({
@@ -18,18 +19,19 @@ export function businessStructuredData() {
     '@context': 'https://schema.org',
     '@type': 'HairSalon',
     name: business.name,
-    description: business.introduction,
+    description: business.description,
     email: business.email,
-    telephone: business.phone,
+    ...(business.phone ? { telephone: business.phone } : {}),
     priceRange: business.priceRange,
-    address: {
+    ...(address ? { address: {
       '@type': 'PostalAddress',
-      streetAddress: `${business.address.floor}, ${business.address.street}`,
-      addressLocality: business.address.locality,
-      postalCode: business.address.postalCode,
-      addressCountry: business.address.country,
-    },
-    openingHoursSpecification,
+      streetAddress: address.streetLine,
+      addressLocality: address.locality,
+      ...(address.region ? { addressRegion: address.region } : {}),
+      ...(address.postalCode ? { postalCode: address.postalCode } : {}),
+      addressCountry: address.country,
+    } } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
     ...(url ? { url } : {}),
     ...(image ? { image } : {}),
   };

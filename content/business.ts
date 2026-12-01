@@ -1,107 +1,49 @@
-import type { OpeningHours } from '../lib/hours.ts';
+import config from '../site.config.json' with { type: 'json' };
+import { parseOpeningHours } from '../lib/hours.ts';
 
-export interface StudioAddress {
-  /** Floor or suite within the building. */
-  floor: string;
-  /** Street number and name. */
-  street: string;
-  /** Neighbourhood shown in editorial lines. */
-  area: string;
-  /** City or town. */
-  locality: string;
-  /** UK postcode. */
-  postalCode: string;
-  /** ISO 3166-1 alpha-2 country code for schema.org. */
-  country: string;
-  /** Single-line public address for copy and accessibility. */
-  formatted: string;
-  /** Address string passed to map helpers. */
-  mapQuery: string;
-}
+export const headline = "The cut is the cover story.";
+export const introduction = "Precision cutting, lived-in colour and occasion hair in Seven Dials, priced by the stylist you choose.";
+export const publicEmail = "hello@atelierblush.co.uk";
+export const publicPhone: string = "020 7946 0381";
+export const studioAddress: string = "19 Earlham Street\nFirst floor\nSeven Dials\nLondon\nEngland\nWC2H 9LL\nGB";
+export const openingSchedule = "Tu 10:00–19:00; We-Th 10:00–20:00; Fr 09:00–18:00; Sa 09:00–17:00; Su 11:00–16:00";
+export const directions: string = "Thirty seconds from the Seven Dials sundial pillar; Covent Garden and Leicester Square stations are both a five-minute walk.";
+export const accessibility: string = "First-floor studio reached by stairs; ground-floor appointments can be arranged at our sister room on request; please mention it in your enquiry.";
 
-export interface Business {
-  /** Public display name; also update site.config.json's name when renaming. */
-  name: string;
-  /** Editorial masthead title without the descriptor. */
-  masthead: string;
-  /** Editorial subtitle paired with the masthead. */
-  mastheadSub: string;
-  /** Magazine issue metadata displayed on the cover and header strip. */
-  issue: {
-    number: string;
-    season: string;
-    shortSeason: string;
-  };
-  /** Short lead headline for the home page. */
-  tagline: string;
-  /** Plain-text introduction used by fallback metadata and JSON-LD. */
-  introduction: string;
-  /** Public contact email, always visible on Contact and in the footer. */
-  email: string;
-  /** Public telephone number (Ofcom drama range for the gallery sample). */
-  phone: string;
-  /** Schema.org priceRange indicator. */
-  priceRange: string;
-  /** Studio address in Seven Dials, London. */
-  address: StudioAddress;
-  /** Plain-English walking directions from nearby landmarks. */
-  directions: string;
-  /** Accessibility details shown on The Studio page. */
-  accessibility: string;
-  /** IANA time zone matching site.config.json. */
-  timeZone: string;
-  /** Seven same-day opening-hours records, Monday to Sunday. */
-  hours: readonly OpeningHours[];
-  /** Contact copy; the hosted form supports name, email and message only. */
-  enquiries: {
-    /** Contact page heading. */
-    title: string;
-    /** Must state that an appointment is confirmed only when the studio replies. */
-    introduction: string;
-    /** Suggestions for the message, not additional form inputs. */
-    usefulToInclude: readonly string[];
-  };
-}
+const showSevenDialsMap: boolean = true;
+const galleryLabel: string = "Sample gallery studio";
+const [street = '', unit = '', area = '', locality = '', region = '', postalCode = '', country = ''] = studioAddress.split('\n');
+const streetLine = [unit, street].filter(Boolean).join(', ');
+const townLine = [locality, region, postalCode].filter(Boolean).join(' ');
+const place = [area, locality].filter(Boolean).join(', ');
+const masthead = /^(.+?)\s+(Hair Studio|Hair Salon|Salon|Studio)$/i.exec(config.name);
 
-export const business: Business = {
-  name: 'Atelier Blush Hair Studio',
-  masthead: 'Atelier Blush',
-  mastheadSub: 'Hair Studio',
+export const business = {
+  name: config.name,
+  description: config.description,
+  masthead: masthead?.[1] ?? config.name,
+  mastheadSub: masthead?.[2] ?? '',
   issue: {
     number: 'No. 26',
     season: 'Autumn/Winter',
     shortSeason: 'AW26',
   },
-  tagline: 'The cut is the cover story.',
-  introduction:
-    'Atelier Blush is an editorial hair studio in Seven Dials, London: precision cuts, lived-in colour and occasion styling, priced clearly by stylist level.',
-  email: 'hello@atelierblush.co.uk',
-  phone: '020 7946 0381',
+  email: publicEmail,
+  phone: publicPhone,
+  phoneHref: publicPhone ? 'tel:' + publicPhone.replace(/[^\d+]/g, '') : '',
   priceRange: '££–£££',
-  address: {
-    floor: 'First floor',
-    street: '19 Earlham Street',
-    area: 'Seven Dials',
-    locality: 'London',
-    postalCode: 'WC2H 9LL',
-    country: 'GB',
-    formatted: 'First floor, 19 Earlham Street, London WC2H 9LL',
-    mapQuery: '19 Earlham Street, Seven Dials, London WC2H 9LL, UK',
-  },
-  directions:
-    'Thirty seconds from the Seven Dials sundial pillar; Covent Garden and Leicester Square stations are both a five-minute walk.',
-  accessibility:
-    'First-floor studio reached by stairs; ground-floor appointments can be arranged at our sister room on request; please mention it in your enquiry.',
-  timeZone: 'Europe/London',
-  hours: [
-    { day: 'Monday' },
-    { day: 'Tuesday', opens: '10:00', closes: '19:00' },
-    { day: 'Wednesday', opens: '10:00', closes: '20:00' },
-    { day: 'Thursday', opens: '10:00', closes: '20:00' },
-    { day: 'Friday', opens: '09:00', closes: '18:00' },
-    { day: 'Saturday', opens: '09:00', closes: '17:00' },
-    { day: 'Sunday', opens: '11:00', closes: '16:00' },
-  ],
+  address: street ? {
+    streetLine, locality, region, postalCode, country, place,
+    localityLabel: area || locality,
+    townLine: [area, townLine].filter(Boolean).join(', '),
+    formatted: [streetLine, area, townLine].filter(Boolean).join(', '),
+    mapQuery: [street, area, townLine, country].filter(Boolean).join(', '),
+  } : null,
+  directions,
+  accessibility,
+  showSevenDialsMap,
+  galleryLabel,
+  hours: parseOpeningHours(openingSchedule),
   enquiries: {
     title: 'Request an appointment',
     introduction:
@@ -115,3 +57,5 @@ export const business: Business = {
     ],
   },
 };
+
+export type Business = typeof business;

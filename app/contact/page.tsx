@@ -29,7 +29,7 @@ export default function ContactPage() {
       usefulHeading="Useful to include in your message"
       lettersHeading="Letters to the editor"
       fallbackHeading="Write to the studio desk directly"
-      fallbackBody="The online enquiry form is not connected in this preview. Please email or telephone the studio desk directly using the details alongside—we reply within one working day."
+      fallbackBody={`Contact the studio desk by email${business.phone ? ' or phone' : ''}. We reply within one working day.`}
       hosted={hosted}
       siteId={site.jamstacksSite}
       embedUrl={site.jamstacksEmbedUrl}

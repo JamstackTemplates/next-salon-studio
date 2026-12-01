@@ -6,12 +6,13 @@ import {
   StudioMastheadTeam,
   StudioVisit,
 } from '../../components/studio-sections';
+import { business } from '../../content/business';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'The Studio',
   description:
-    'Meet the six stylists on the Atelier Blush masthead, see what to expect at your visit and find our first-floor studio in Seven Dials, London.',
+    'Meet the studio’s stylists and see how an appointment unfolds, from consultation to aftercare.',
   alternates: { canonical: absoluteUrl('/studio/') },
 };
 
@@ -25,9 +26,8 @@ export default function StudioPage() {
         motif={<CutMotif className="h-12 w-12" />}
       >
         <p>
-          Six stylists, tall Georgian windows overlooking Earlham Street and a calm first-floor
-          room where every appointment gets the time it deserves. Meet the team below, see how an
-          appointment unfolds and plan your visit to Seven Dials.
+          Meet the team behind {business.name} and see how an appointment unfolds, from your initial
+          consultation to the final styling and aftercare.
         </p>
       </PageHead>
 
@@ -60,10 +60,10 @@ export default function StudioPage() {
       </StudioExpectations>
 
       <StudioVisit
-        department="Find Us"
+        department={business.address ? 'Find Us' : 'Studio Details'}
         folio="p.38"
-        heading="Visit us in Seven Dials."
-        accessHeading="Step-free access note"
+        heading={business.address ? `Visit us in ${business.address.localityLabel}.` : 'Plan your appointment.'}
+        accessHeading="Studio accessibility"
       />
     </>
   );

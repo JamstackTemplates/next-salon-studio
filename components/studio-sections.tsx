@@ -164,8 +164,7 @@ export function StudioVisit({
   heading: ReactNode;
   accessHeading: ReactNode;
 }) {
-  const directionsHref = mapDirectionsUrl(business.address.mapQuery);
-  const telHref = `tel:${business.phone.replace(/[^\d+]/g, '')}`;
+  const { address, accessibility, directions, hours, phoneHref, showSevenDialsMap } = business;
 
   return (
     <section id="visit" className="scroll-mt-24 bg-paper py-16 sm:py-20">
@@ -182,21 +181,21 @@ export function StudioVisit({
         <div className="mt-10 grid gap-12 lg:grid-cols-12">
           {/* Left column: drawn vignette, address, full weekly hours with today highlight */}
           <div className="space-y-8 lg:col-span-5">
-            <SevenDialsVignette />
+            {showSevenDialsMap && address && <SevenDialsVignette />}
 
             <div className="space-y-3 text-sm">
-              <p className="flex items-start gap-2.5">
+              {address && <p className="flex items-start gap-2.5">
                 <PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-blush-ink" />
                 <span>
-                  <strong className="block font-semibold text-ink">{business.address.formatted}</strong>
-                  <span className="text-muted">{business.directions}</span>
+                  <strong className="block font-semibold text-ink">{address.formatted}</strong>
+                  {directions && <span className="text-muted">{directions}</span>}
                 </span>
-              </p>
+              </p>}
               <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1">
-                <a href={telHref} className="editorial-link inline-flex items-center gap-1.5 font-medium text-ink">
+                {phoneHref && <a href={phoneHref} className="editorial-link inline-flex items-center gap-1.5 font-medium text-ink">
                   <PhoneIcon className="h-4 w-4 text-blush-ink" />
                   <span>{business.phone}</span>
-                </a>
+                </a>}
                 <a
                   href={`mailto:${business.email}`}
                   className="editorial-link inline-flex items-center gap-1.5 font-medium text-ink wrap-anywhere"
@@ -207,32 +206,32 @@ export function StudioVisit({
               </div>
             </div>
 
-            <div className="border border-rule bg-surface p-6">
+            {hours.length > 0 && <div className="border border-rule bg-surface p-6">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="dept-label flex items-center gap-2 text-blush-ink">
                   <ClockIcon className="h-4 w-4" />
                   <span>Opening hours</span>
                 </h3>
-                <OpenBadge hours={business.hours} className="text-xs font-medium text-ink" />
+                <OpenBadge hours={hours} className="text-xs font-medium text-ink" />
               </div>
-              <HoursTable hours={business.hours} />
+              <HoursTable hours={hours} />
               <TimeZoneNote />
-            </div>
+            </div>}
           </div>
 
           {/* Right column: GoogleMap embed, Get directions link, accessibility note & CTA */}
           <div className="space-y-8 lg:col-span-7">
-            <div className="border border-rule bg-surface p-3">
+            {address && <div className="border border-rule bg-surface p-3">
               <GoogleMap
-                address={business.address.mapQuery}
-                title={`Map showing ${business.name} at ${business.address.formatted}`}
+                address={address.mapQuery}
+                title={`Map showing ${business.name} at ${address.formatted}`}
               />
               <div className="flex flex-wrap items-center justify-between gap-3 px-2 pt-3 pb-1 text-xs">
                 <span className="dept-label text-[0.68rem]">
-                  {business.address.street}, {business.address.postalCode}
+                  {address.streetLine}
                 </span>
                 <a
-                  href={directionsHref}
+                  href={mapDirectionsUrl(address.mapQuery)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="editorial-link dept-label text-blush-ink"
@@ -240,9 +239,9 @@ export function StudioVisit({
                   Get directions ↗
                 </a>
               </div>
-            </div>
+            </div>}
 
-            <aside
+            {accessibility && <aside
               aria-label="Studio accessibility"
               className="border border-ink/70 bg-paper-blush/55 p-6 sm:p-7"
             >
@@ -252,10 +251,10 @@ export function StudioVisit({
                 </div>
                 <div>
                   <h3 className="dept-label text-blush-ink">{accessHeading}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink">{business.accessibility}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink">{accessibility}</p>
                 </div>
               </div>
-            </aside>
+            </aside>}
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <SiteLink href="/contact/" className="button">

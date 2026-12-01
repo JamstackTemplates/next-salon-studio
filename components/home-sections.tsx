@@ -26,30 +26,36 @@ import { SiteLink } from './site-link';
    ============================================================================ */
 
 function CoverHeroRoot({
-  mastheadTop,
-  mastheadBottom,
   coverLines,
   headline,
   subline,
   primaryCta,
   secondaryCta,
 }: {
-  mastheadTop: string;
-  mastheadBottom: string;
   coverLines: ReactNode;
   headline: ReactNode;
   subline: ReactNode;
   primaryCta: ReactNode;
   secondaryCta: ReactNode;
 }) {
+  const words = business.masthead.split(/\s+/);
+  const accent = words.pop();
+  const main = words.join(' ');
+  const desktopSize = Math.min(10.6, 138 / business.masthead.length);
+  const longestLine = Math.max(main.length, accent?.length ?? 0);
+  const mobileSize = Math.min(15.5, 87 / longestLine);
+
   return (
     <section className="relative overflow-x-clip border-b border-rule bg-paper pt-3 pb-12 sm:pt-5 lg:pb-16">
       <div className="wrap">
         {/* Edge-to-edge magazine masthead: two stacked lines on mobile, unified edge-to-edge cover masthead on wide screens */}
-        <div className="relative z-10 border-y border-ink/80 py-1.5 sm:py-2" aria-hidden="true">
-          <p className="flex flex-col items-center justify-center font-display text-[clamp(3.05rem,15.5vw,4.6rem)] font-black leading-[0.86] tracking-[-0.045em] text-ink uppercase sm:flex-row sm:gap-[0.22em] sm:text-[clamp(4.2rem,10.6vw,9.3rem)] sm:leading-[0.84]">
-            <span>{mastheadTop}</span>
-            <span className="text-blush-ink">{mastheadBottom}</span>
+        <div className="relative z-10 border-y border-ink/80 pt-2.5 pb-1.5 sm:pt-4 sm:pb-2" aria-hidden="true">
+          <p
+            className="flex flex-col items-center justify-center gap-y-1 text-center font-display text-[clamp(1.9rem,var(--masthead-mobile),4.6rem)] font-black leading-[0.9] tracking-[-0.045em] text-ink uppercase sm:flex-row sm:flex-wrap sm:gap-x-[0.22em] sm:text-[clamp(2.25rem,var(--masthead-desktop),9.3rem)] sm:leading-[0.88]"
+            style={{ '--masthead-mobile': `${mobileSize}vw`, '--masthead-desktop': `${desktopSize}vw` } as CSSProperties}
+          >
+            {main && <span className="wrap-anywhere">{main}</span>}
+            <span className="wrap-anywhere text-blush-ink">{accent}</span>
           </p>
         </div>
 
@@ -81,7 +87,9 @@ function CoverHeroRoot({
 
             <figcaption className="relative mt-5 flex items-baseline justify-between gap-4 sm:mt-7">
               <span className="dept-label text-[0.65rem] text-gold">On the cover</span>
-              <span className="font-display text-sm text-muted italic">The Glass Bob, cut in {business.address.area}</span>
+              <span className="font-display text-sm text-muted italic">
+                The Glass Bob
+              </span>
             </figcaption>
           </figure>
 
@@ -89,13 +97,13 @@ function CoverHeroRoot({
           <div className="relative z-20 flex flex-col justify-between lg:col-span-5 lg:border-l lg:border-rule lg:pt-8 lg:pl-8 lg:pb-4">
             {/* Editorial cover lines (shown above lead on desktop, compact strip below on mobile) */}
             <div className="hidden space-y-4 border-b border-rule pb-6 lg:block">
-              <p className="folio">Cover Story · {business.address.area}</p>
+              <p className="folio">Cover Story{business.address && ` · ${business.address.localityLabel}`}</p>
               <ul className="space-y-3">{coverLines}</ul>
             </div>
 
             {/* Lead story headline & primary/secondary actions */}
             <div className="lg:pt-7">
-              <h1 className="font-display text-[clamp(2.1rem,8.5vw,3.9rem)] font-medium italic leading-[0.98] tracking-[-0.02em] text-headline-italic">
+              <h1 className="wrap-anywhere font-display text-[clamp(2.1rem,8.5vw,3.9rem)] font-medium italic leading-[0.98] tracking-[-0.02em] text-headline-italic">
                 {headline}
               </h1>
               <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-muted sm:mt-4 sm:text-base">
@@ -520,19 +528,15 @@ export function VisitStrip({
   heading: ReactNode;
   ctaLabel: ReactNode;
 }) {
-  const telHref = `tel:${business.phone.replace(/[^\d+]/g, '')}`;
+  const { address, directions, hours, phone, phoneHref, showSevenDialsMap } = business;
+  const visitLink = address && hours.length ? 'Full hours & map' : address ? 'Studio map' : 'Full hours';
 
   return (
     <section className="halftone-band reveal-on-scroll py-16 sm:py-20">
       <div className="wrap">
         <div className="grid items-center gap-10 lg:grid-cols-12">
-          {/* Left: Seven Dials editorial street map vignette */}
-          <div className="lg:col-span-6">
-            <SevenDialsVignette />
-          </div>
-
-          {/* Right: Address, directions, today's hours, contact details & CTA */}
-          <div className="border border-rule bg-surface p-7 sm:p-9 lg:col-span-6">
+          {showSevenDialsMap && address && <div className="lg:col-span-6"><SevenDialsVignette /></div>}
+          <div className={`border border-rule bg-surface p-7 sm:p-9 ${showSevenDialsMap && address ? 'lg:col-span-6' : 'lg:col-span-8 lg:col-start-3'}`}>
             <p className="dept-label">
               {department} <span className="mx-1.5 text-gold">—</span> <span className="folio">{folio}</span>
             </p>
@@ -543,24 +547,24 @@ export function VisitStrip({
             <ColumnRuleDivider className="my-5" />
 
             <div className="space-y-4 text-sm">
-              <p className="flex items-start gap-3">
+              {address && <p className="flex items-start gap-3">
                 <PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-blush-ink" />
                 <span>
-                  <strong className="block font-semibold text-ink">{business.address.formatted}</strong>
-                  <span className="text-muted">{business.directions}</span>
+                  <strong className="block font-semibold text-ink">{address.formatted}</strong>
+                  {directions && <span className="text-muted">{directions}</span>}
                 </span>
-              </p>
+              </p>}
 
-              <p className="flex items-center gap-3">
+              {hours.length > 0 && <p className="flex items-center gap-3">
                 <ClockIcon className="h-4 w-4 shrink-0 text-blush-ink" />
-                <OpenBadge hours={business.hours} className="font-medium text-ink" />
-              </p>
+                <OpenBadge hours={hours} className="font-medium text-ink" />
+              </p>}
 
               <div className="flex flex-wrap gap-x-6 gap-y-2 pt-1">
-                <a href={telHref} className="editorial-link inline-flex items-center gap-2 font-medium text-ink">
+                {phoneHref && <a href={phoneHref} className="editorial-link inline-flex items-center gap-2 font-medium text-ink">
                   <PhoneIcon className="h-4 w-4 text-blush-ink" />
-                  <span>{business.phone}</span>
-                </a>
+                  <span>{phone}</span>
+                </a>}
                 <a
                   href={`mailto:${business.email}`}
                   className="editorial-link inline-flex items-center gap-2 font-medium text-ink wrap-anywhere"
@@ -575,9 +579,9 @@ export function VisitStrip({
               <SiteLink href="/contact/" className="button">
                 {ctaLabel}
               </SiteLink>
-              <SiteLink href="/studio/#visit" className="editorial-link dept-label text-blush-ink">
-                Full hours &amp; map →
-              </SiteLink>
+              {(address || hours.length > 0) && <SiteLink href="/studio/#visit" className="editorial-link dept-label text-blush-ink">
+                {visitLink} →
+              </SiteLink>}
             </div>
           </div>
         </div>
